@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mallorca 2026 — Group Trip Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF8F3; --ink:#2B2924; --muted:#7C756A; --line:#ECE5DA;
+  --card:#FFFFFF; --terra:#C26239; --terra-d:#8F4526; --sea:#2C6A88; --sea-d:#1E4E64;
+  --olive:#6F7A45; --amber:#B9842B; --plum:#8A4F86; --sand:#F2EADD;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+a{color:var(--sea-d);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:56px;overflow-x:auto}
+nav .brand{font-family:'Fraunces',serif;font-weight:600;font-size:17px;white-space:nowrap}
+nav a{color:var(--muted);font-size:13.5px;font-weight:500;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--terra)}
+
+/* hero */
+.hero{padding:46px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--terra-d);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:10px 0 8px}
+.hero .sub{color:var(--muted);font-size:17px;max-width:640px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fact .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.fact .v{font-family:'Fraunces',serif;font-size:24px;margin-top:3px}
+.fact .v small{font-family:'Inter';font-size:13px;color:var(--muted);font-weight:400}
+
+section{padding:42px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+.sec-head h2{font-size:27px}
+.sec-head .note{color:var(--muted);font-size:14px}
+
+/* day grid */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column}
+.day .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.day .date{font-family:'Fraunces',serif;font-size:18px}
+.pill{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.slot{display:flex;gap:10px;font-size:14px;margin:6px 0}
+.slot .l{flex:0 0 64px;color:var(--muted);font-size:12.5px;padding-top:1px}
+.flag{margin-top:10px;font-size:12px;font-weight:600;color:var(--terra-d);display:flex;align-items:center;gap:6px}
+.subtle{margin-top:10px;font-size:12px;color:var(--muted);font-style:italic}
+
+/* book strip */
+.book{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.bcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:0 14px 14px 0;padding:14px 16px}
+.bcard .t{font-weight:600;font-size:15px}
+.bcard .m{color:var(--muted);font-size:13px;margin-top:3px}
+
+/* generic cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.c h3{font-size:17px;margin-bottom:4px}
+.c .meta{color:var(--terra-d);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.c p{font-size:13.5px;color:var(--muted);margin-top:6px}
+.c ul{list-style:none;margin-top:8px;font-size:13.5px}
+.c ul li{padding:5px 0;border-top:1px solid var(--line)}
+.c ul li:first-child{border-top:none}
+.c ul li b{font-weight:600;color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:600;color:var(--sea-d);background:#E7F0F5;padding:2px 8px;border-radius:999px;margin-left:6px}
+.tag.jess{color:var(--olive);background:#EDF1E1}
+.tag.tt{color:var(--plum);background:#F4E9F3}
+
+/* tracker */
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}
+th{background:var(--sand);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+.st{cursor:pointer;font-weight:600;font-size:12px;padding:3px 10px;border-radius:999px;border:none;font-family:inherit}
+.st.todo{background:#F6E6DD;color:var(--terra-d)}
+.st.done{background:#E2EFE6;color:#2F6B43}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:12.5px;color:var(--muted)}
+.legend span{display:flex;align-items:center}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.two{grid-template-columns:1fr}.slot .l{flex-basis:58px}}
+footer{padding:34px 0 60px;color:var(--muted);font-size:13.5px}
+.btn{display:inline-block;background:var(--sea-d);color:#fff;font-weight:600;font-size:14px;padding:11px 18px;border-radius:12px;margin-top:6px}
+.pack{columns:2;column-gap:28px;font-size:14px}
+.pack p{break-inside:avoid;margin-bottom:9px}
+@media(max-width:640px){.pack{columns:1}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <span class="brand">🌅 Mallorca '26</span>
+  <a href="#days">Days</a>
+  <a href="#book">Book now</a>
+  <a href="#eat">Eat &amp; drink</a>
+  <a href="#sea">Beach &amp; boat</a>
+  <a href="#trips">Excursions</a>
+  <a href="#tracker">Reservations</a>
+  <a href="#pack">Packing</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Group Trip · The Crew</div>
+  <h1>Mallorca, here we come</h1>
+  <p class="sub">A week of beach clubs, a boat day, island escapes, long lunches and golden-hour cocktails — based in the heart of old-town Palma.</p>
+  <div class="facts">
+    <div class="fact"><div class="k">Dates</div><div class="v">Jun 30 – Jul 7<br><small>2026</small></div></div>
+    <div class="fact"><div class="k">Countdown</div><div class="v" id="countdown">—</div></div>
+    <div class="fact"><div class="k">Home base</div><div class="v" style="font-size:18px;line-height:1.3">C/ dels Paners 7<br><small>Centre, Palma</small></div></div>
+    <div class="fact"><div class="k">Crew</div><div class="v">6+ <small>adults</small></div></div>
+  </div>
+</div></header>
+
+<section id="days"><div class="wrap">
+  <div class="sec-head"><h2>The week at a glance</h2><span class="note">one headline thing a day — the rest stays loose</span></div>
+  <div class="days">
+
+    <div class="day"><div class="top"><span class="date">Wed · Jul 1</span><span class="pill" style="background:#EEE9DF;color:#5F584C">Arrival</span></div>
+      <div class="slot"><span class="l">Morning</span><span>Land 6:15am, drop bags, coffee at La Molienda</span></div>
+      <div class="slot"><span class="l">Afternoon</span><span>Nikki Beach (Magaluf) — day-party afternoon</span></div>
+      <div class="slot"><span class="l">Evening</span><span>Easy group dinner — Toque de Queda</span></div>
+    </div>
+
+    <div class="day"><div class="top"><span class="date">Thu · Jul 2</span><span class="pill" style="background:#E7F0E6;color:#3F5B36">Excursion</span></div>
+      <div class="slot"><span class="l">Morning</span><span>Vintage train to Sóller, brunch at Miga de Nube</span></div>
+      <div class="slot"><span class="l">Afternoon</span><span>Trolley down to Port de Sóller — swim + lunch</span></div>
+      <div class="slot"><span class="l">Evening</span><span>Barretes @ Ca's Xorc, or back to Palma</span></div>
+      <div class="subtle">Work day for two — easy as a half-day</div>
+    </div>
+
+    <div class="day"><div class="top"><span class="date">Fri · Jul 3</span><span class="pill" style="background:#F8ECD6;color:#8A621A">Beach club</span></div>
+      <div class="slot"><span class="l">Morning</span><span>Free / pool, slow start</span></div>
+      <div class="slot"><span class="l">Afternoon</span><span>Purobeach Palma daybeds — pool + sea</span></div>
+      <div class="slot"><span class="l">Evening</span><span>Sunset session → casual dinner</span></div>
+      <div class="flag">● Book daybeds this week</div>
+    </div>
+
+    <div class="day"><div class="top"><span class="date">Sat · Jul 4</span><span class="pill" style="background:#F6E8F4;color:#7A4376">Heart of Palma</span></div>
+      <div class="slot"><span class="l">Morning</span><span>Cathedral + Old Town walk</span></div>
+      <div class="slot"><span class="l">Afternoon</span><span>Long lunch + shopping (Rialto, Born)</span></div>
+      <div class="slot"><span class="l">Evening</span><span>Almaq → Vandal → Josh Baker @ BCM</span></div>
+      <div class="flag" style="color:var(--plum)">🎧 Josh Baker at BCM, Magaluf</div>
+    </div>
+
+    <div class="day"><div class="top"><span class="date">Sun · Jul 5</span><span class="pill" style="background:#E4EEF4;color:#1F5572">Boat day</span></div>
+      <div class="slot"><span class="l">Morning</span><span>Marina, ~10am departure</span></div>
+      <div class="slot"><span class="l">Afternoon</span><span>Southwest coves — swim, lunch onboard</span></div>
+      <div class="slot"><span class="l">Evening</span><span>Keep loose — casual dinner</span></div>
+      <div class="flag">● Book charter this week</div>
+    </div>
+
+    <div class="day"><div class="top"><span class="date">Mon · Jul 6</span><span class="pill" style="background:#E7F0E6;color:#3F5B36">Excursion</span></div>
+      <div class="slot"><span class="l">Morning</span><span>Valldemossa village + monastery</span></div>
+      <div class="slot"><span class="l">Afternoon</span><span>Deià + lunch at Ca's Patró March</span></div>
+      <div class="slot"><span class="l">Evening</span><span>Final send-off dinner — Marc Fosh / DINS</span></div>
+    </div>
+
+    <div class="day"><div class="top"><span class="date">Tue · Jul 7</span><span class="pill" style="background:#EEE9DF;color:#5F584C">Departure</span></div>
+      <div class="slot"><span class="l">Morning</span><span>Leave ~7:45am · fly PMI → EWR 10:00am</span></div>
+      <div class="slot"><span class="l">Note</span><span>Settle the Splitwise before everyone scatters</span></div>
+    </div>
+
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div class="sec-head"><h2>Book this week</h2><span class="note">the things that sell out for a July weekend</span></div>
+  <div class="book">
+    <div class="bcard" style="border-left-color:#2F6B43"><div class="t">✅ Boat charter — Sun Jul 5 · Booked</div><div class="m">Locked in. Confirm route + lunch details with the operator.</div></div>
+    <div class="bcard" style="border-left-color:#2F6B43"><div class="t">✅ Purobeach Palma — Fri Jul 3 · Booked</div><div class="m">Locked in. Aim for the sunset session.</div></div>
+    <div class="bcard"><div class="t">🍽️ Vandal + Almaq — Sat Jul 4</div><div class="m">Small, popular dinner room + the best sunset rooftop. Book the 6-tops now.</div></div>
+    <div class="bcard"><div class="t">🌟 Final dinner — Mon Jul 6</div><div class="m">Marc Fosh / DINS / Botànic — the hardest tables in town, book ASAP.</div></div>
+    <div class="bcard"><div class="t">🎧 Josh Baker @ BCM — Sat Jul 4</div><div class="m">Magaluf superclub set — grab tickets for the group.</div></div>
+  </div>
+</div></section>
+
+<section id="eat"><div class="wrap">
+  <div class="sec-head"><h2>Eat &amp; drink</h2><span class="note">cross-checked picks + friends' faves</span></div>
+  <div class="cards">
+    <div class="c"><div class="meta">Breakfast / coffee</div><h3>Morning spots</h3>
+      <ul><li><b>La Molienda</b> — best coffee, old town</li><li><b>Rosevelvet</b> — bakery + patisserie</li><li><b>Mistral</b> — sunny terrace roaster</li></ul></div>
+    <div class="c"><div class="meta">Lunch / tapas</div><h3>Casual bites</h3>
+      <ul><li><b>El Camino</b> — Barrafina-team tapas (walk-in)</li><li><b>Toque de Queda</b> — Mallorcan-Italian</li><li><b>Mercat de Santa Catalina</b> — graze + wine</li></ul></div>
+    <div class="c"><div class="meta">Nice dinners</div><h3>Dressed up</h3>
+      <ul><li><b>Vandal</b> — dark, sexy, the on-brand pick</li><li><b>Marc Fosh / DINS</b> — Michelin nights</li><li><b>Botànic · Quadrat · Fera</b> — stylish rooms</li></ul></div>
+    <div class="c"><div class="meta">Group dinners</div><h3>Fun + sharing</h3>
+      <ul><li><b>El Aquanauta</b> — margaritas + tacos</li><li><b>La Vieja · Naan</b> — colorful, easy</li><li><b>Ombú</b> — group menus, private room</li></ul></div>
+    <div class="c"><div class="meta">Rooftops / cocktails</div><h3>Golden hour</h3>
+      <ul><li><b>Almaq @ Es Princep</b> — best sunset</li><li><b>Brassclub</b> — the #1 cocktails<span class="tag">book</span></li><li><b>Bar Ábaco</b> — Baroque-mansion spectacle</li></ul></div>
+    <div class="c"><div class="meta">Day-trip tables</div><h3>Worth the drive</h3>
+      <ul><li><b>Ca's Patró March</b>, Deià<span class="tag jess">Jess fave</span></li><li><b>Belmond La Residencia</b> — terrace drink<span class="tag jess">Jess</span></li><li><b>Barretes @ Ca's Xorc</b>, Sóller</li></ul></div>
+  </div>
+</div></section>
+
+<section id="sea"><div class="wrap">
+  <div class="sec-head"><h2>Beach &amp; boat</h2></div>
+  <div class="two">
+    <div class="c"><div class="meta">Beach club · Fri Jul 3</div><h3>Purobeach Palma ⭐</h3>
+      <p>Boho-chic loungers, pool, sea and the island's iconic sunset session — 10–15 min from the centre, no car needed.</p>
+      <ul><li><b>Plan:</b> 2–3 Bali beds for 6</li><li><b>Timing:</b> roll in afternoon → stay for sunset</li><li><b>Alts:</b> Egos / Gran Folies<span class="tag tt">TikTok</span>, Lobster Club, Mhares</li></ul></div>
+    <div class="c"><div class="meta">Boat day · Sun Jul 5</div><h3>Private charter from Palma</h3>
+      <p>Bay of Palma past the cathedral → southwest coves (El Toro, Portals Vells, Illetas) for swims, snorkel + lunch onboard.</p>
+      <ul><li><b>Stylish:</b> SailPalma / Omare (cat + hostess)</li><li><b>Value:</b> Day Charter Palma — €1,150 for 6</li><li><b>Cheap + fun:</b> Attraction / Oasis catamaran</li></ul></div>
+  </div>
+</div></section>
+
+<section id="trips"><div class="wrap">
+  <div class="sec-head"><h2>Island excursions</h2><span class="note">the days the crew splits up</span></div>
+  <div class="two">
+    <div class="c"><div class="meta">Thursday · Jul 2</div><h3>Sóller + Port de Sóller</h3>
+      <p>The citrus valley + harbour — easiest car-free day trip.</p>
+      <ul><li>🚂 1912 vintage wooden train from Palma</li><li>🚊 Trolley down to the beach<span class="tag jess">Jess must-do</span></li><li>🍴 Brunch: Miga de Nube · Dinner: Barretes @ Ca's Xorc</li></ul></div>
+    <div class="c"><div class="meta">Monday · Jul 6</div><h3>Valldemossa + Deià</h3>
+      <p>Postcard Tramuntana villages, then back for the send-off dinner. Needs a car/taxi.</p>
+      <ul><li>⛪ Valldemossa — monastery + cobbled lanes</li><li>🦞 Lunch: Ca's Patró March<span class="tag jess">arrive 15–30 min early</span></li><li>🥂 Drinks at Belmond La Residencia (Deià)</li></ul></div>
+  </div>
+</div></section>
+
+<section id="tracker"><div class="wrap">
+  <div class="sec-head"><h2>Reservation tracker</h2><span class="note">tap a status to mark it booked</span></div>
+  <table>
+    <thead><tr><th>Experience</th><th>Date</th><th>Status</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Boat charter</b> (6)</td><td>Sun Jul 5</td><td><button class="st done" data-todo="To book">✓ Booked</button></td><td>Confirm route + lunch</td></tr>
+      <tr><td><b>Purobeach Palma</b></td><td>Fri Jul 3</td><td><button class="st done" data-todo="To book">✓ Booked</button></td><td>Aim for sunset session</td></tr>
+      <tr><td><b>Josh Baker @ BCM</b></td><td>Sat Jul 4</td><td><button class="st todo">Get tickets</button></td><td>Magaluf — tickets for the set</td></tr>
+      <tr><td><b>Nikki Beach</b> (optional bed)</td><td>Wed Jul 1</td><td><button class="st todo">Optional</button></td><td>Arrival-day day party</td></tr>
+      <tr><td><b>Final group dinner</b></td><td>Mon Jul 6</td><td><button class="st todo">To book</button></td><td>🔴 Marc Fosh / DINS / Botànic</td></tr>
+      <tr><td><b>Vandal</b></td><td>Sat Jul 4</td><td><button class="st todo">To book</button></td><td>Small — book early</td></tr>
+      <tr><td><b>Almaq</b> (rooftop)</td><td>Sat Jul 4</td><td><button class="st todo">To book</button></td><td>Sunset table for 6</td></tr>
+      <tr><td><b>Brassclub</b></td><td>Sat Jul 4</td><td><button class="st todo">To book</button></td><td>Reserve for 6</td></tr>
+      <tr><td><b>Ca's Patró March</b></td><td>Mon Jul 6</td><td><button class="st todo">Arrive early</button></td><td>Barely takes bookings — get there 15–30 min before opening</td></tr>
+      <tr><td><b>Wed group dinner</b></td><td>Wed Jul 1</td><td><button class="st todo">To book</button></td><td>Toque de Queda / Naan</td></tr>
+    </tbody>
+  </table>
+  <div class="legend">
+    <span><span class="dot" style="background:#7E7669"></span>Arrival / departure</span>
+    <span><span class="dot" style="background:#6F8A52"></span>Excursion</span>
+    <span><span class="dot" style="background:#C8923C"></span>Beach club</span>
+    <span><span class="dot" style="background:#8A4F86"></span>Heart of Palma</span>
+    <span><span class="dot" style="background:#2C6A88"></span>Boat day</span>
+  </div>
+</div></section>
+
+<section id="pack"><div class="wrap">
+  <div class="sec-head"><h2>Packing notes</h2></div>
+  <div class="pack">
+    <p><b>Boat day —</b> swimsuit under clothes, quick-dry towel, reef-safe SPF, hat, sunnies w/ strap, light windbreaker, waterproof phone pouch, cash.</p>
+    <p><b>Beach club —</b> elevated swimwear + chic cover-up or linen set, nice sandal, tote, hat. Smart-stylish, not beach-towel.</p>
+    <p><b>Excursions —</b> comfy shoes for cobbled villages, swimsuit + towel for the coves, a layer for the mountains.</p>
+    <p><b>Dinners —</b> smart-casual leaning dressy; a couple of nicer looks for the Michelin/Vandal nights.</p>
+    <p><b>Sun —</b> SPF face + body, after-sun, SPF lip balm, refillable water bottle.</p>
+    <p><b>Group —</b> portable charger, Bluetooth speaker, euros in cash, packable tote, Splitwise on day one.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Built from a researched shortlist cross-checked across travel guides, local press, our TikTok saves, and friends' tips. Lock the 🔴 items this week and the rest falls into place. ¡Vamos! 🇪🇸</p>
+  <a class="btn" href="https://docs.google.com/document/d/17glMB3hLKL-Jjq0arVcCM9ZQzz2WGGMVNPDWE5u8JUU/edit" target="_blank">Open the full itinerary doc →</a>
+</div></footer>
+
+<script>
+(function(){
+  var trip=new Date('2026-06-30T00:00:00');
+  var now=new Date();
+  var days=Math.max(0,Math.ceil((trip-now)/86400000));
+  var el=document.getElementById('countdown');
+  el.innerHTML = days===0 ? "It's here! <small>🎉</small>" : days+' <small>days to go</small>';
+  document.querySelectorAll('.st').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.classList.contains('done')){b.classList.remove('done');b.classList.add('todo');b.textContent=b.dataset.todo||'To book';}
+      else{b.classList.add('done');b.classList.remove('todo');b.dataset.todo=b.textContent;b.textContent='✓ Booked';}
+    });
+  });
+})();
+</script>
+</body>
+</html>
